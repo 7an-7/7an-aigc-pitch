@@ -1,5 +1,5 @@
 ---
-name: aigc-contest-concepts
+name: 7an-aigc-pitch
 description: 根据 AIGC 视频比赛的赛题、官方规则和评审标准，构思并比较四个短片选题，给出首选及制作风险。用于只有比赛主题或创作方向、还没决定讲什么故事的阶段。
 ---
 
