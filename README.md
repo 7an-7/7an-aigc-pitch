@@ -1,6 +1,6 @@
 # AIGC Pitch
 
-把 AIGC 视频比赛的赛题和规则，变成 **4 个可以比较、可以拍板的短片选题**。这是一个供 Codex 使用的中文 Agent Skill，适合已经拿到比赛主题、还没决定要讲什么故事的创作者。
+把 AIGC 视频比赛的赛题和规则，变成 **4 个可以比较、可以拍板的短片选题**。这是一个按通用 Agent Skills 规范组织的中文 Skill，适合已经拿到比赛主题、还没决定要讲什么故事的创作者。
 
 ## 能帮你做什么
 
@@ -14,7 +14,15 @@
 
 ## 快速开始
 
-在 Codex 中附上或引用 [SKILL.md](7an-aigc-pitch/SKILL.md)，再附上比赛公告和你的制作条件。把整个 `7an-aigc-pitch` 文件夹放到 Codex 的 Skill 目录后，也可以用 `$7an-aigc-pitch` 调用。
+任选一种方式加载，然后提供比赛公告和你的制作条件。
+
+| 你的客户端 | 怎么用 |
+| --- | --- |
+| 支持 Agent Skills | 下载或克隆仓库，将内层 `7an-aigc-pitch/` 文件夹导入客户端，或放进该客户端的 Skills 目录。按客户端提供的方式调用 `7an-aigc-pitch`。 |
+| 支持上传或读取文件 | 上传或引用 [SKILL.md](7an-aigc-pitch/SKILL.md)，并说「请按附件中的流程帮我做参赛选题」。 |
+| 只支持文字对话 | 复制 [SKILL.md](7an-aigc-pitch/SKILL.md) 的完整内容到对话里，再粘贴赛题和制作条件。 |
+
+安装目录、导入方式和自动触发机制取决于客户端。整个选题流程写在一个文件里，无需额外脚本、插件或 API 密钥。 [Agent Skills 规范](https://agentskills.io/specification)
 
 可以这样提问：
 
