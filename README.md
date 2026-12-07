@@ -1,42 +1,79 @@
 # AIGC Pitch
 
-把 AIGC 视频比赛的赛题和规则，变成 **4 个可以比较、可以拍板的短片选题**。这是一个按通用 Agent Skills 规范组织的中文 Skill，适合已经拿到比赛主题、还没决定要讲什么故事的创作者。
+把 AIGC 视频比赛的赛题和规则，变成 **4 个可比较的短片方向**，并给出首选、制作风险和取舍。适合已经拿到赛题、还在决定讲什么故事的创作者。
 
-## 能帮你做什么
+Turn a generative-AI video competition brief into **four short-film concepts you can compare**, with a recommendation, production risks, and trade-offs. Use it when you have the brief and are deciding what story to tell.
 
-| 你提供 | Skill 交付 |
+## 1. 加载 Skill / Load the skill
+
+| 客户端 / Client | 用法 / How to load |
 | --- | --- |
-| 比赛公告、主题或赛道 | 硬性规则与待确认信息 |
-| 官方评审项和已公布的权重 | 按赛规筛选，并逐项比较候选 |
-| 可用工具、工期和预算等制作条件 | 4 个故事方向、首选推荐和制作风险 |
+| 支持 Agent Skills / Supports Agent Skills | 导入仓库内的 `7an-aigc-pitch/` 文件夹，再按客户端的方式调用。<br>Import the `7an-aigc-pitch/` folder from this repository, then invoke it using your client's controls. |
+| 能读取文件 / Can read files | 上传或引用 [SKILL.md](7an-aigc-pitch/SKILL.md)，请智能体按文件中的流程执行。<br>Attach or reference [SKILL.md](7an-aigc-pitch/SKILL.md) and ask the agent to follow its workflow. |
+| 只支持文字 / Text only | 把 `SKILL.md` 全文粘贴到对话，再提供赛题。<br>Paste the full contents of `SKILL.md` into the chat, then provide the brief. |
 
-每个方向都交代主角的目标与两难、结尾、最能扣题的画面、预计片长和最难生成的镜头。遇到高风险但有竞争力的构思，Skill 会说明可能增加哪些投入，由你决定是否值得做。默认交付到选题推荐，选定方向后即可进入剧本创作。
+调用方式因客户端而异。Skill 默认用中文输出；需要英文时，可在请求里指定。工作流程写在一个文件里，无需额外脚本或 API 密钥。
 
-每个方向都附具体优势和短板，再用同一张表比较扣题与赛规、故事与情绪、创意与视觉辨识度、制作可行性。官方评分项会单独标明。首选会说明关键取舍，以及什么条件改变会影响推荐。
+Invocation varies by client. The skill defaults to Chinese; request English in your prompt if needed. The workflow lives in a single file and requires no extra scripts or API keys.
 
-## 快速开始
+## 2. 准备材料 / Gather your inputs
 
-任选一种方式加载，然后提供比赛公告和你的制作条件。
-
-| 你的客户端 | 怎么用 |
+| 提供什么 / What to provide | 示例 / Examples |
 | --- | --- |
-| 支持 Agent Skills | 下载或克隆仓库，将内层 `7an-aigc-pitch/` 文件夹导入客户端，或放进该客户端的 Skills 目录。按客户端提供的方式调用 `7an-aigc-pitch`。 |
-| 支持上传或读取文件 | 上传或引用 [SKILL.md](7an-aigc-pitch/SKILL.md)，并说「请按附件中的流程帮我做参赛选题」。 |
-| 只支持文字对话 | 复制 [SKILL.md](7an-aigc-pitch/SKILL.md) 的完整内容到对话里，再粘贴赛题和制作条件。 |
+| 赛题与硬性要求 / Brief and mandatory rules | 比赛公告、赛道、时长、必含元素、AIGC 素材比例。<br>Competition announcement, category, runtime, required elements, and minimum AI-generated content share. |
+| 官方评审口径 / Official judging criteria | 评分表及已公开的权重。手头没有单独评分表时，也可以直接说明。<br>Judging criteria and published weights. If you have no separate scorecard, say so. |
+| 制作条件 / Production constraints | 可用工具、剩余工期、预算或素材条件。<br>Available tools, time, budget, and assets. |
 
-安装目录、导入方式和自动触发机制取决于客户端。整个选题流程写在一个文件里，无需额外脚本、插件或 API 密钥。 [Agent Skills 规范](https://agentskills.io/specification)
+可以上传 PDF（含扫描件）、Word DOC/DOCX 或 PNG/JPG 截图。附件读取和 OCR 取决于客户端。如果某页打不开、看不清或有矛盾，Skill 会指出需要确认的条款。可以补发清晰页或粘贴原文。
 
-**比赛附件**可以提交 PDF（含扫描件）、Word DOC/DOCX，或 PNG/JPG 截图。读取取决于客户端的文档解析和视觉能力。遇到打不开或看不清的内容，可以补发可读副本、清晰截图或粘贴原文。
+You can upload a PDF (including scans), Word DOC/DOCX files, or PNG/JPG screenshots. Attachment reading and OCR depend on your client. If a page is unreadable or contains conflicting instructions, the skill will identify the rule to clarify. You can share a clearer page or paste the relevant text.
 
-可以这样提问：
+## 3. 跟做一遍 / Walk through an example
 
-> 请用这个 Skill 帮我做参赛选题。题目是「选一项广东地方非遗，结合《诗经》意境」，成片 60–90 秒、1080P、配字幕，按 100% AIGC 素材制作。我能用豆包、即梦和 RunningHub，制作周期 15 天，手头没有单独评分表。请给我 4 个候选、一项首选和关键制作风险。
+### 提交赛题 / Submit the brief
 
-一个候选可以是《一匹布的两面》，用顺德香云纱染整技艺连接《蒹葭》的隔水相望。女儿为了完成母亲留下的纱，放过眼前的渡船。离岸时，河风掀起纱，露出两面不同的色泽，也露出对岸的母亲。这个方向的制作风险集中在同一匹纱翻动时的双面色泽和材质一致性。
+下例使用「广东非遗 ×《诗经》」赛题。加载 Skill 后，把公告作为附件提交，并补充你手上的工具和工期。
 
-如果你只有赛题名称，Skill 会先确认影响创意的比赛规则和制作条件。官方没有公布评审权重时，推荐使用文字比较。
+This example uses a brief that combines intangible cultural heritage from Guangdong with the *Book of Songs*. After loading the skill, attach the announcement and share your tools and timeline.
 
-## 仓库内容
+**中文提示词**
 
-- [README.md](README.md) 提供项目概览和用法。
-- [7an-aigc-pitch/SKILL.md](7an-aigc-pitch/SKILL.md) 定义 Skill 的完整工作流程。
+> 请用 7an-aigc-pitch 分析附件中的题目 2。选一项广东地方非遗，结合《诗经》意境，成片 60–90 秒、1080P、配字幕，按 100% AIGC 素材制作。我能用豆包、即梦和 RunningHub，有 15 天，手头没有单独评分表。若附件和我的说明冲突，请指出具体条款并先问我。信息齐全后，给出四个方向、各自优缺点、横向对比和首选理由。
+
+**English prompt**
+
+> Use 7an-aigc-pitch to analyze Brief 2 in the attachment. Choose one intangible cultural heritage practice from Guangdong and combine it with imagery from the Book of Songs. The film must be 60–90 seconds, in 1080p, with subtitles and 100% AI-generated materials. I have Doubao, Jimeng, and RunningHub, 15 days to produce the film, and no separate scorecard. If the attachment conflicts with my summary, identify the rule and ask me first. Once the key details are clear, propose four concepts, explain each one's strengths and weaknesses, compare them side by side, and recommend one.
+
+### 读懂对比 / Read the comparison
+
+完整输出会列出四个方向，每个包含主角的目标与两难、结尾、扣题画面、预估片长和最难生成的镜头。对比表使用同一套维度，包括扣题与赛规、故事与情绪、视觉辨识度和制作可行性。下面是简化的两行示例。
+
+The full output covers four concepts. Each includes the protagonist's goal and dilemma, the ending, a shot that expresses the theme, estimated runtime, and the hardest shot to generate. The comparison uses shared criteria, including fit with the brief, story and emotion, visual distinctiveness, and production feasibility. Here are two abbreviated example rows.
+
+| 方向 / Concept | 优势 / Strength | 短板 / Weakness |
+| --- | --- | --- |
+| 一匹布的两面 / Two Sides of the Cloth | 香云纱染整与离别都落在女儿的同一个选择上。<br>The daughter's choice connects the dyeing craft with the story of leaving home. | 高潮依赖翻飞的布料保持双面颜色和质感一致。<br>The climax depends on the moving cloth keeping distinct colors and consistent texture on both sides. |
+| 门上的春天 / Spring on the Door | 两扇门上的桃花剪纸能用剪辑接成一枝，让观众看懂两个家的关系。<br>Matching peach-blossom cutouts connect the two homes in a single edit. | 剪刀、手指与纸边接触的特写容易失真。<br>Close-ups of scissors and fingers touching the paper can look wrong. |
+
+阅读首选时，重点看它比最接近的备选强在哪、代价是什么，以及什么条件会让推荐改变。官方公布了权重就按官方权重衡量；没有权重时用文字比较。你可以要求加入会影响决定的维度，例如文化准确性或声音依赖。
+
+When reading the recommendation, check what the top concept does better than its closest alternative, what it costs, and what would change the recommendation. The skill uses official weights when available and compares in words when weights are absent. You can ask it to add decision-relevant criteria such as cultural accuracy or reliance on sound.
+
+### 收敛方向 / Narrow your options
+
+如果还在两个方向之间犹豫，可以继续问：
+
+If you're still deciding between two concepts, follow up with:
+
+> 只对比《一匹布的两面》和《门上的春天》。按 15 天工期，分别说明最该先试的镜头、试不出来时会损失什么，以及什么情况下你会改推荐。
+
+> Compare only Two Sides of the Cloth and Spring on the Door. Given my 15-day timeline, tell me which shot to test first for each concept, what the story loses if that shot fails, and what would make you change your recommendation.
+
+默认交付止于选题推荐。确定方向后，可以把选中的故事梗概和关键画面带入下一步的剧本创作。
+
+The default workflow ends with a concept recommendation. Once you've made your choice, use the selected synopsis and key image as inputs for scriptwriting.
+
+## 仓库文件 / Repository files
+
+- [SKILL.md](7an-aigc-pitch/SKILL.md) · 完整工作流程 / Full workflow instructions
+- [Agent Skills 规范 / Agent Skills specification](https://agentskills.io/specification)
