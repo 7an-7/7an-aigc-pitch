@@ -1,4 +1,4 @@
-# 7an AIGC Pitch
+# AIGC Pitch
 
 把 AIGC 视频比赛的赛题和规则，变成 **4 个可以比较、可以拍板的短片选题**。这是一个供 Codex 使用的中文 Agent Skill，适合已经拿到比赛主题、还没决定要讲什么故事的创作者。
 
