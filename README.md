@@ -1,8 +1,8 @@
 # AIGC Pitch
 
-把 AIGC 视频比赛的赛题和规则，变成 **4 个可比较的短片方向**，并给出首选、制作风险和取舍。适合已经拿到赛题、还在决定讲什么故事的创作者。
+把 AIGC 视频比赛的赛题和规则，变成 **由你指定数量的短片方向**，并给出首选、制作风险和取舍。适合已经拿到赛题、还在决定讲什么故事的创作者。
 
-Turn a generative-AI video competition brief into **four short-film concepts you can compare**, with a recommendation, production risks, and trade-offs. Use it when you have the brief and are deciding what story to tell.
+Turn a generative-AI video competition brief into **as many short-film concepts as you request**, with a recommendation, production risks, and trade-offs. Use it when you have the brief and are deciding what story to tell.
 
 ## 1. 加载 Skill / Load the skill
 
@@ -23,6 +23,10 @@ Invocation varies by client. The skill defaults to Chinese; request English in y
 | 赛题与硬性要求 / Brief and mandatory rules | 比赛公告、赛道、时长、必含元素、AIGC 素材比例。<br>Competition announcement, category, runtime, required elements, and minimum AI-generated content share. |
 | 官方评审口径 / Official judging criteria | 评分表及已公开的权重。手头没有单独评分表时，也可以直接说明。<br>Judging criteria and published weights. If you have no separate scorecard, say so. |
 | 制作条件 / Production constraints | 可用工具、剩余工期、预算或素材条件。<br>Available tools, time, budget, and assets. |
+
+**候选数量由你决定。** 可以在提示词里直接写「给我 3 个方向」或「给我 6 个方向」。没写数量时，Skill 会先确认。下面的示例选择了 4 个。
+
+**You choose how many concepts to get.** Ask for three, six, or another number in your prompt. The skill asks if you leave the number open. The example below requests four.
 
 可以上传 PDF（含扫描件）、Word DOC/DOCX 或 PNG/JPG 截图。附件读取和 OCR 取决于客户端。如果某页打不开、看不清或有矛盾，Skill 会指出需要确认的条款。可以补发清晰页或粘贴原文。
 
@@ -46,9 +50,9 @@ This example uses a brief that combines intangible cultural heritage from Guangd
 
 ### 读懂对比 / Read the comparison
 
-完整输出会列出四个方向，每个包含主角的目标与两难、结尾、扣题画面、预估片长和最难生成的镜头。对比表使用同一套维度，包括扣题与赛规、故事与情绪、视觉辨识度和制作可行性。下面是简化的两行示例。
+输出按你指定的数量列出方向，每个包含主角的目标与两难、结尾、扣题画面、预估片长和最难生成的镜头。对比表使用同一套维度，包括扣题与赛规、故事与情绪、视觉辨识度和制作可行性。下面是简化的两行示例。
 
-The full output covers four concepts. Each includes the protagonist's goal and dilemma, the ending, a shot that expresses the theme, estimated runtime, and the hardest shot to generate. The comparison uses shared criteria, including fit with the brief, story and emotion, visual distinctiveness, and production feasibility. Here are two abbreviated example rows.
+The output covers the number of concepts you requested. Each includes the protagonist's goal and dilemma, the ending, a shot that expresses the theme, estimated runtime, and the hardest shot to generate. The comparison uses shared criteria, including fit with the brief, story and emotion, visual distinctiveness, and production feasibility. Here are two abbreviated example rows.
 
 | 方向 / Concept | 优势 / Strength | 短板 / Weakness |
 | --- | --- | --- |
